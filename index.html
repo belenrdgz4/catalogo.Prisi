@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Catálogo Promos · Prisi Natura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE2D0; --sheet:#FBF5EC; --sheet-2:#FFFFFF;
+    --terra:#7A3B23; --terra-deep:#5C2A16; --olive:#5F6235; --olive-d:#494B27;
+    --clay:#E7C9AE; --ink:#3E2C20; --muted:#9C7E64; --line:#E4D2BB; --line-2:#D8C0A4;
+    --fd:'Sora',sans-serif; --fb:'Outfit',sans-serif; --fm:'IBM Plex Mono',monospace;
+    --maxw:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--fb);background:var(--paper);color:var(--ink);line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,textarea,select{font-family:inherit;font-size:16px}
+  h1,h2,h3{font-family:var(--fd);line-height:1.1;font-weight:700}
+  .mono{font-family:var(--fm)}
+  .eyebrow{font-family:var(--fm);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+
+  /* ===================== MAGAZINE ===================== */
+  #mag{display:flex;overflow-x:auto;overflow-y:hidden;height:100dvh;width:100vw;
+    scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  #mag::-webkit-scrollbar{display:none}
+  #mag{scrollbar-width:none}
+  .page{flex:0 0 100%;width:100vw;height:100dvh;scroll-snap-align:center;position:relative;
+    display:flex;align-items:stretch;justify-content:center;padding:clamp(14px,3vw,40px)}
+  .sheet{width:100%;max-width:var(--maxw);background:var(--sheet);border-radius:10px;
+    box-shadow:0 10px 40px rgba(92,42,22,.14), inset 22px 0 34px -30px rgba(92,42,22,.5);
+    padding:clamp(22px,4vw,52px) clamp(20px,4vw,54px);display:flex;flex-direction:column;
+    overflow-y:auto;position:relative}
+  .sheet::-webkit-scrollbar{width:0}
+  .page .sheet{opacity:0;transform:translateY(10px) scale(.992);transition:opacity .5s ease,transform .5s ease}
+  .page.live .sheet{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.page .sheet{opacity:1;transform:none;transition:none}}
+
+  /* running header + folio */
+  .folio{display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:14px;flex:none}
+  .folio .r{color:var(--terra)}
+  .sheet-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;
+    padding-top:16px;border-top:1px solid var(--line);flex:none}
+  .idx-link{font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .idx-link:hover{color:var(--terra)}
+  .pagenum{font-family:var(--fm);font-size:11px;color:var(--terra);font-weight:500}
+
+  /* ---------- COVER ---------- */
+  .cover-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+  .cover-kicker{font-family:var(--fm);font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--terra);margin-bottom:26px}
+  .cover-rule{width:54px;height:2px;background:var(--terra);opacity:.55;margin:0 auto 26px}
+  .cover-title{font-family:var(--fd);font-weight:800;color:var(--terra-deep);
+    font-size:clamp(46px,13vw,116px);letter-spacing:-.02em;line-height:.9}
+  .cover-title em{font-style:normal;display:block;color:var(--olive)}
+  .cover-tag{font-family:var(--fb);font-weight:300;font-size:clamp(15px,2.4vw,20px);
+    color:var(--ink);opacity:.82;margin-top:28px;max-width:440px}
+  .cover-hint{font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);margin-top:40px;display:flex;align-items:center;gap:10px}
+  .cover-hint .arw{animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+  /* ---------- INDEX ---------- */
+  .idx-title{font-family:var(--fd);font-weight:700;color:var(--terra-deep);font-size:clamp(30px,6vw,50px);margin:14px 0 6px}
+  .idx-sub{font-family:var(--fm);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+  .idx-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .idx-row{display:flex;align-items:baseline;gap:12px;padding:16px 2px;border-bottom:1px solid var(--line);cursor:pointer;transition:color .18s}
+  .idx-row:first-child{border-top:1px solid var(--line)}
+  .idx-row:hover{color:var(--terra)}
+  .idx-n{font-family:var(--fm);font-size:13px;color:var(--olive);font-weight:600;width:34px;flex:none}
+  .idx-name{font-family:var(--fd);font-weight:600;font-size:clamp(19px,3.4vw,26px);color:var(--terra-deep)}
+  .idx-dots{flex:1;border-bottom:1px dotted var(--line-2);transform:translateY(-5px)}
+  .idx-count{font-family:var(--fm);font-size:12px;color:var(--muted);flex:none}
+
+  /* ---------- CATEGORY GRID PAGE ---------- */
+  .cat-head{flex:none;margin-bottom:12px}
+  .cat-eyebrow{font-family:var(--fm);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--olive);font-weight:500}
+  .cat-title{font-family:var(--fd);font-weight:700;color:var(--terra-deep);font-size:clamp(22px,3.6vw,34px);margin-top:3px;letter-spacing:-.01em}
+  .cat-title .dama{color:var(--terra);font-weight:500}
+  .grid{flex:1;display:grid;gap:clamp(10px,1.8vw,22px);align-content:stretch;min-height:0}
+  .pcard{display:flex;flex-direction:column;min-height:0;text-align:center;cursor:pointer}
+  .pimg{flex:1;min-height:0;background:var(--sheet-2);border:1px solid var(--line);border-radius:7px;
+    display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+  .pimg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .4s ease}
+  .pcard:hover .pimg img{transform:scale(1.05)}
+  .pimg.empty svg{width:40%;opacity:.5}
+  .pname{font-family:var(--fd);font-weight:600;font-size:clamp(12px,1.3vw,14px);color:var(--terra-deep);
+    margin-top:7px;line-height:1.15}
+  .pprice{font-family:var(--fb);font-weight:600;color:var(--olive);font-size:clamp(12px,1.3vw,14px);margin-top:2px}
+  .pprice .old{color:var(--muted);font-weight:400;text-decoration:line-through;margin-right:5px;font-size:.8em}
+  .pdesc{font-family:var(--fb);font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* ---------- BACK PAGE ---------- */
+  .back-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+  .back-mid h2{font-family:var(--fd);font-weight:700;color:var(--terra-deep);font-size:clamp(28px,6vw,46px)}
+  .back-mid p{max-width:420px;color:var(--ink);opacity:.85;font-weight:300;font-size:16px}
+  .back-contact{font-family:var(--fm);font-size:13px;letter-spacing:.06em;color:var(--terra);margin-top:8px;white-space:pre-line}
+
+  /* ---------- NAV ARROWS + COUNTER ---------- */
+  .nav-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:60;width:46px;height:46px;border-radius:50%;
+    background:var(--sheet);box-shadow:0 4px 16px rgba(92,42,22,.18);display:flex;align-items:center;justify-content:center;
+    color:var(--terra);font-size:20px;transition:opacity .2s,transform .2s}
+  .nav-arrow:hover{transform:translateY(-50%) scale(1.06)}
+  .nav-arrow.prev{left:14px}.nav-arrow.next{right:14px}
+  .nav-arrow[disabled]{opacity:0;pointer-events:none}
+  @media(max-width:600px){.nav-arrow{width:38px;height:38px;bottom:18px;top:auto;transform:none}
+    .nav-arrow:hover{transform:scale(1.06)}.nav-arrow.prev{left:16px}.nav-arrow.next{right:16px}}
+  .counter{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;
+    font-family:var(--fm);font-size:11px;letter-spacing:.14em;color:var(--terra);
+    background:var(--sheet);padding:6px 14px;border-radius:20px;box-shadow:0 3px 12px rgba(92,42,22,.14)}
+  @media(max-width:600px){.counter{bottom:22px}}
+
+  .lock{position:fixed;bottom:14px;right:14px;z-index:60;font-family:var(--fm);font-size:9px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);opacity:.6;padding:6px 10px}
+  .lock:hover{opacity:1;color:var(--terra)}
+  @media(max-width:600px){.lock{bottom:auto;top:10px;right:8px}}
+  .pdf-btn{position:fixed;bottom:14px;left:14px;z-index:60;font-family:var(--fm);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--terra);background:var(--sheet);padding:8px 13px;border-radius:20px;
+    box-shadow:0 3px 12px rgba(92,42,22,.16)}
+  .pdf-btn:hover{background:#fff}
+  @media(max-width:600px){.pdf-btn{bottom:auto;top:10px;left:8px}}
+
+  /* ===================== PRINT (PDF) ===================== */
+  @media print{
+    @page{size:A4 landscape;margin:9mm}
+    body{overflow:visible;background:#fff}
+    #mag{display:block;overflow:visible;height:auto;width:auto;scroll-snap-type:none}
+    .page{display:block;width:100%;height:auto;min-height:0;padding:0;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    .sheet{box-shadow:none;border-radius:0;max-width:100%;width:100%;height:auto;min-height:0;
+      opacity:1!important;transform:none!important;padding:5mm 7mm}
+    .grid{flex:none!important;grid-template-rows:none!important;grid-auto-rows:minmax(46mm,auto)!important;align-content:start!important;gap:6mm!important}
+    .pimg{flex:none!important;height:44mm}
+    .pcard{break-inside:avoid}
+    .pdesc{-webkit-line-clamp:3}
+    .cover-mid{min-height:150mm}.back-mid{min-height:120mm}
+    .nav-arrow,.counter,.lock,.pdf-btn,.ownerbar{display:none!important}
+  }
+
+  /* ===================== MANAGE (owner) ===================== */
+  #manage{height:100dvh;overflow-y:auto;overflow-x:hidden}
+  .ownerbar{position:sticky;top:0;z-index:40;background:var(--terra-deep);color:var(--sheet);
+    display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;padding:11px 16px;font-size:13px}
+  .ownerbar b{font-family:var(--fd);font-weight:600}
+  .ob-btn{background:var(--sheet);color:var(--terra-deep);padding:6px 12px;border-radius:6px;font-weight:600;font-size:12px}
+  .ob-btn:hover{background:#fff}
+  .ob-ghost{color:var(--clay);text-decoration:underline;font-size:12px}
+  .mwrap{max-width:1000px;margin:0 auto;padding:26px 22px 80px}
+  .m-intro{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .m-h1{font-family:var(--fd);font-weight:700;color:var(--terra-deep);font-size:26px;margin-bottom:20px}
+  .msec{margin-top:34px}
+  .msec-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+  .msec-h .n{font-family:var(--fm);font-size:12px;color:var(--olive);font-weight:600}
+  .msec-h h3{font-family:var(--fd);font-weight:600;color:var(--terra-deep);font-size:20px}
+  .msec-h .c{font-family:var(--fm);font-size:11px;color:var(--muted);margin-left:auto}
+  .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(min-width:720px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+  .mcard{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .mcard .mimg{aspect-ratio:1/1;background:var(--sheet-2);display:flex;align-items:center;justify-content:center;padding:10px;position:relative}
+  .mcard .mimg img{max-width:100%;max-height:100%;object-fit:contain}
+  .mcard .mimg.empty svg{width:40%;opacity:.5}
+  .mcard .soldout{position:absolute;top:8px;right:8px;background:var(--terra-deep);color:var(--sheet);
+    font-family:var(--fm);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px}
+  .mcard .gtag{position:absolute;top:8px;left:8px;background:var(--sheet);color:var(--olive);
+    font-family:var(--fm);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px}
+  .mcard .mbody{padding:11px 12px 13px}
+  .mcard .mnm{font-family:var(--fd);font-weight:600;color:var(--terra-deep);font-size:15px;line-height:1.2}
+  .mcard .mpr{color:var(--olive);font-weight:600;margin-top:3px}
+  .mcard .mpr .old{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:.82em;margin-right:6px}
+  .own-row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .mini{font-size:12px;color:var(--terra);border:1px solid var(--line);background:var(--sheet-2);padding:6px 10px;border-radius:6px;font-weight:500}
+  .mini:hover{border-color:var(--terra);color:var(--terra-deep)}
+  .mini.warn{color:#9A3A24}
+  .price-edit{display:flex;gap:6px;align-items:center;margin-top:8px;width:100%}
+  .price-edit input{width:100%;height:34px;border:1px solid var(--terra);border-radius:6px;padding:0 9px;color:var(--ink);background:var(--sheet-2)}
+  .add-prod-btn{width:100%;border:1.5px dashed var(--line-2);background:transparent;border-radius:10px;padding:20px;
+    color:var(--terra);font-family:var(--fd);font-weight:600;font-size:15px;margin-top:16px}
+  .add-prod-btn:hover{border-color:var(--terra);background:var(--sheet)}
+
+  /* ===================== SHEETS / MODALS ===================== */
+  .overlay{position:fixed;inset:0;background:rgba(58,30,16,.5);z-index:120;display:none;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  @media(min-width:640px){.overlay{align-items:center;padding:24px}}
+  .modal{background:var(--sheet);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
+    border-radius:16px 16px 0 0;padding:26px 22px 34px;position:relative;animation:up .28s ease}
+  @media(min-width:640px){.modal{border-radius:14px}}
+  @keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+  .modal h2{font-family:var(--fd);font-weight:700;color:var(--terra-deep);font-size:24px;line-height:1.1}
+  .modal .close{position:absolute;top:14px;right:16px;font-size:26px;color:var(--muted);line-height:1}
+  .detail-img{aspect-ratio:1/1;background:var(--sheet-2);border:1px solid var(--line);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;padding:16px;margin-bottom:18px;overflow:hidden}
+  .detail-img img{max-width:100%;max-height:100%;object-fit:contain}
+  .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .thumbs img{width:54px;height:54px;object-fit:cover;border-radius:5px;cursor:pointer;border:2px solid transparent}
+  .thumbs img.on{border-color:var(--terra)}
+  .detail-pr{color:var(--olive);font-size:22px;font-weight:600;margin-top:4px}
+  .detail-pr .old{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:.72em;margin-right:8px}
+  .detail-desc{margin-top:14px;color:var(--ink);opacity:.88;font-size:15px;line-height:1.7;font-weight:300}
+  .detail-cat{display:inline-block;margin-top:14px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  label.fl{display:block;font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:16px 0 6px}
+  .modal input[type=text],.modal textarea,.modal select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:11px 12px;color:var(--ink)}
+  .modal textarea{min-height:70px;resize:vertical}
+  .row2{display:flex;gap:12px}.row2>div{flex:1}
+  .btn{display:block;width:100%;text-align:center;padding:13px;border-radius:9px;font-weight:600;font-size:15px;margin-top:18px;font-family:var(--fd)}
+  .btn-primary{background:var(--terra);color:var(--sheet)}
+  .btn-primary:hover{background:var(--terra-deep)}
+  .btn-ghost{background:transparent;color:var(--muted);margin-top:8px}
+  .btn-ghost:hover{color:var(--ink)}
+  .imgs-strip{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+  .imgs-strip .it{position:relative;width:66px;height:66px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+  .imgs-strip .it img{width:100%;height:100%;object-fit:cover}
+  .imgs-strip .it .x{position:absolute;top:2px;right:2px;background:rgba(58,30,16,.7);color:#fff;width:20px;height:20px;border-radius:50%;font-size:14px;line-height:20px;text-align:center}
+  .imgs-strip .add{width:66px;height:66px;border:1px dashed var(--line-2);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px}
+  .imgs-strip .add:hover{border-color:var(--terra);color:var(--terra)}
+  .switch{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .switch .lab{font-size:14px}.switch .lab small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .sw{width:46px;height:27px;border-radius:14px;background:var(--line-2);position:relative;flex:none;transition:background .2s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s}
+  .sw.on{background:var(--olive)}.sw.on::after{left:22px}
+  .cat-item{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .cat-item .cn{flex:1;font-family:var(--fd);font-weight:600;font-size:16px;color:var(--terra-deep)}
+  .cat-item .cc{font-family:var(--fm);font-size:11px;color:var(--muted)}
+  .cat-item button{font-size:18px;color:var(--muted);padding:2px 6px}.cat-item button:hover{color:var(--terra)}
+
+  .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted)}
+  .empty-state .es-t{font-family:var(--fd);font-weight:600;font-size:24px;color:var(--terra)}
+  .setup{max-width:560px;margin:60px auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:28px;color:var(--ink)}
+  .setup h3{font-family:var(--fd);color:var(--terra-deep);font-size:22px;margin-bottom:10px}
+  .setup code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-family:var(--fm);font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<svg style="display:none"><symbol id="bottle" viewBox="0 0 80 110"><rect x="22" y="6" width="36" height="13" rx="2" fill="#C9A98A"/><rect x="34" y="17" width="12" height="8" fill="#C9A98A"/><rect x="14" y="25" width="52" height="75" rx="8" fill="#E7D3BE"/><rect x="22" y="48" width="36" height="32" rx="3" fill="#FFFFFF" opacity=".55"/></symbol></svg>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+/* ===== Firebase (mismo proyecto, rama 'revista' aparte) ===== */
+var firebaseConfig = {
+  apiKey: "AIzaSyBAIac8987dP5Z1tSCtQ798PPskdTnvtgg",
+  authDomain: "lista-regalos-41b76.firebaseapp.com",
+  databaseURL: "https://lista-regalos-41b76-default-rtdb.firebaseio.com",
+  projectId: "lista-regalos-41b76",
+  storageBucket: "lista-regalos-41b76.firebasestorage.app",
+  messagingSenderId: "773966005287",
+  appId: "1:773966005287:web:6a4b20075654459d053a02"
+};
+var OWNER_CODE="1975";
+var BUILTIN_CATS=[
+  {id:"perfumes",name:"Perfumes"},
+  {id:"cremas",name:"Cremas corporales"},
+  {id:"body-splash",name:"Body splash"},
+  {id:"jabones",name:"Jabones"},
+  {id:"kits",name:"Kits"}
+];
+var GEN_LABEL={Femenino:"Femeninos",Masculino:"Masculinos",Unisex:"Unisex"};
+
+var db=null, configured=firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf("PEGA_")!==0;
+var data={meta:{},categories:null,products:{}};
+var owner=false, cur=0, ui={formImgs:[],formState:{}}, _detailImgs=[];
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){if(n==null||n==="")return "";var v=Number(n);if(isNaN(v))return esc(n);return "$ "+v.toLocaleString("es-AR");}
+function parsePrice(s){if(s==null)return null;var d=String(s).replace(/[^\d]/g,"");return d===""?null:Number(d);}
+function uid(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function allCats(){return (data.categories&&data.categories.length)?data.categories.slice():BUILTIN_CATS.slice();}
+function prodList(){var o=data.products||{};return Object.keys(o).map(function(k){var p=o[k];p.id=k;return p;})
+  .sort(function(a,b){return (a.order||0)-(b.order||0)||(a.createdAt||0)-(b.createdAt||0);});}
+function availInCat(cid){return prodList().filter(function(p){return p.category===cid&&p.available!==false;});}
+function allInCat(cid){return prodList().filter(function(p){return p.category===cid;});}
+function pad(n){return String(n).padStart(2,"0");}
+
+/* ---------- Firebase ---------- */
+function initFirebase(){
+  if(!configured){renderSetup();return;}
+  try{
+    firebase.initializeApp(firebaseConfig);db=firebase.database();
+    db.ref("revista").on("value",function(snap){
+      var v=snap.val()||{};data.meta=v.meta||{};data.categories=v.categories||null;data.products=v.products||{};
+      route();
+    });
+  }catch(e){renderSetup(e.message);}
+}
+function saveMeta(){if(db)db.ref("revista/meta").set(data.meta||{});}
+function saveCats(){if(db)db.ref("revista/categories").set(allCats());}
+function saveProduct(p){if(db)db.ref("revista/products/"+p.id).set(p);}
+function removeProduct(id){if(db)db.ref("revista/products/"+id).remove();}
+
+function renderSetup(extra){
+  document.getElementById("app").innerHTML='<div class="setup"><h3>Falta un paso para activar la página</h3>'+
+    '<p>Pegá el bloque <code>firebaseConfig</code> del catálogo actual donde corresponde en el archivo. '+
+    'Los datos van a una rama aparte (<code>revista</code>), así que no afecta a lo que ya tenés.</p>'+
+    (extra?'<p style="margin-top:10px;color:#9A3A24;font-size:13px">'+esc(extra)+'</p>':'')+'</div>';
+}
+
+/* ---------- router ---------- */
+function route(){ if(!configured)return; if(owner)renderManage(); else mountMagazine(); }
+
+/* ================= MAGAZINE (customer) ================= */
+function buildPages(){
+  var w=window.innerWidth, cols=w<560?2:w<960?3:4, rows=w<560?4:3, per=cols*rows;
+  var pages=[{type:"cover"}];
+  var cats=allCats().filter(function(c){return availInCat(c.id).length>0;});
+  var idxMap={};
+  pages.push({type:"index"});
+  cats.forEach(function(c){
+    var groups=[];
+    if(c.id==="perfumes"){
+      ["Femenino","Masculino","Unisex"].forEach(function(g){
+        var items=availInCat(c.id).filter(function(p){return (p.genero||"")===g;});
+        if(items.length)groups.push({eyebrow:"Perfumes",title:GEN_LABEL[g],items:items});
+      });
+      var none=availInCat(c.id).filter(function(p){return !p.genero;});
+      if(none.length)groups.push({eyebrow:"Perfumes",title:"Perfumes",items:none});
+    }else{
+      groups.push({eyebrow:"Categoría",title:c.name,items:availInCat(c.id)});
+    }
+    groups.forEach(function(gr){
+      for(var i=0;i<gr.items.length;i+=per){
+        if(idxMap[c.id]==null)idxMap[c.id]=pages.length;
+        pages.push({type:"grid",eyebrow:gr.eyebrow,title:gr.title,items:gr.items.slice(i,i+per),cols:cols});
+      }
+    });
+  });
+  pages.push({type:"back"});
+  pages._idxMap=idxMap;pages._cats=cats;
+  return pages;
+}
+
+function mountMagazine(){
+  var pages=buildPages();
+  var total=pages.length;
+  var brand=(data.meta&&data.meta.title)||"Prisi Natura";
+  var kicker=(data.meta&&data.meta.kicker)||"Catálogo de promociones";
+  var run=(brand+" · Promos").toUpperCase();
+  var html='<div id="mag">';
+
+  pages.forEach(function(pg,i){
+    var folioR=(i===0?"":pad(i+1)+" / "+pad(total));
+    html+='<section class="page" data-i="'+i+'"><div class="sheet">';
+    if(i>0){
+      html+='<div class="folio"><span>'+esc(run)+'</span><span class="r">'+folioR+'</span></div>';
+    }
+    if(pg.type==="cover"){
+      html+='<div class="cover-mid">'+
+        '<div class="cover-kicker">'+esc(kicker)+'</div>'+
+        '<div class="cover-rule"></div>'+
+        '<h1 class="cover-title">'+esc(brand.split(" ")[0])+(brand.split(" ").length>1?'<em>'+esc(brand.split(" ").slice(1).join(" "))+'</em>':'')+'</h1>'+
+        '<p class="cover-tag">'+esc((data.meta&&data.meta.tagline)||"Perfumería y cuidado personal, con la asesoría de tu consultora de confianza.")+'</p>'+
+        '<div class="cover-hint"><span>Deslizá para comenzar</span><span class="arw">→</span></div>'+
+      '</div>';
+    }else if(pg.type==="index"){
+      html+='<div class="idx-sub">Índice</div><h2 class="idx-title">En este número</h2><div class="idx-list">';
+      if(!pages._cats.length){html+='<div style="color:var(--muted);font-family:var(--fm)">Muy pronto, catálogo en preparación.</div>';}
+      pages._cats.forEach(function(c,k){
+        var n=availInCat(c.id).length;
+        html+='<div class="idx-row" data-goto="'+pages._idxMap[c.id]+'">'+
+          '<span class="idx-n">'+pad(k+1)+'</span><span class="idx-name">'+esc(c.name)+'</span>'+
+          '<span class="idx-dots"></span><span class="idx-count">'+n+'</span></div>';
+      });
+      html+='</div>';
+    }else if(pg.type==="grid"){
+      var actualRows=Math.ceil(pg.items.length/pg.cols);
+      html+='<div class="cat-head"><div class="cat-eyebrow">'+esc(pg.eyebrow)+'</div>'+
+        '<h2 class="cat-title">'+esc(pg.title)+'</h2></div>';
+      html+='<div class="grid" style="grid-template-columns:repeat('+pg.cols+',1fr);grid-template-rows:repeat('+actualRows+',minmax(0,1fr))">';
+      pg.items.forEach(function(p){html+=pcardHtml(p);});
+      html+='</div>';
+      html+='<div class="sheet-foot"><span class="idx-link" data-goto="1">↑ índice</span><span class="pagenum">Prisi Natura</span></div>';
+    }else if(pg.type==="back"){
+      var contact=(data.meta&&data.meta.contact)||"Escribime por WhatsApp o mandame un mensaje por redes\ny coordinamos tu pedido 🌿";
+      html+='<div class="back-mid"><div class="eyebrow">Gracias por mirar</div>'+
+        '<h2>¿Te gustó algo?</h2>'+
+        '<p>Todos los productos están en promoción. Para encargar o consultar disponibilidad:</p>'+
+        '<div class="back-contact">'+esc(contact)+'</div></div>'+
+        '<div class="sheet-foot"><span class="idx-link" data-goto="1">↑ volver al índice</span><span class="pagenum">Fin</span></div>';
+    }else if(pg.type==="empty"){
+      html+='<div class="empty-state"><div class="es-t">El catálogo se está armando</div>'+
+        '<div style="font-family:var(--fm);font-size:12px;margin-top:8px">Muy pronto vas a ver los productos de Prisi.</div></div>';
+    }
+    html+='</div></section>';
+  });
+  html+='</div>';
+  html+='<button class="nav-arrow prev" data-nav="-1" aria-label="Anterior">‹</button>'+
+        '<button class="nav-arrow next" data-nav="1" aria-label="Siguiente">›</button>'+
+        '<div class="counter" id="counter"></div>'+
+        '<button class="pdf-btn" data-action="pdf">⤓ PDF</button>'+
+        '<button class="lock" data-action="login">· edición ·</button>';
+
+  document.getElementById("app").innerHTML=html;
+  var mag=document.getElementById("mag");
+  cur=Math.min(cur,total-1);
+  if(cur>0)mag.scrollLeft=cur*mag.clientWidth;
+  updateChrome();
+  mag.addEventListener("scroll",onMagScroll,{passive:true});
+  observePages();
+}
+
+var _scrollT=null;
+function onMagScroll(){
+  var mag=document.getElementById("mag");if(!mag)return;
+  cur=Math.round(mag.scrollLeft/mag.clientWidth);
+  if(_scrollT)cancelAnimationFrame(_scrollT);
+  _scrollT=requestAnimationFrame(updateChrome);
+}
+function updateChrome(){
+  var mag=document.getElementById("mag");if(!mag)return;
+  var total=mag.children.length;
+  var c=document.getElementById("counter");
+  if(c)c.textContent=(cur===0?"Portada":pad(cur+1)+" / "+pad(total));
+  var prev=document.querySelector(".nav-arrow.prev"),next=document.querySelector(".nav-arrow.next");
+  if(prev)prev.toggleAttribute("disabled",cur<=0);
+  if(next)next.toggleAttribute("disabled",cur>=total-1);
+}
+function goTo(i){var mag=document.getElementById("mag");if(!mag)return;
+  var total=mag.children.length;i=Math.max(0,Math.min(i,total-1));
+  mag.scrollTo({left:i*mag.clientWidth,behavior:"smooth"});}
+var _io=null;
+function observePages(){
+  if(!("IntersectionObserver"in window)){document.querySelectorAll(".page").forEach(function(p){p.classList.add("live");});return;}
+  if(_io)_io.disconnect();
+  _io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting)en.target.classList.add("live");});},{root:document.getElementById("mag"),threshold:.5});
+  document.querySelectorAll(".page").forEach(function(p){_io.observe(p);});
+}
+
+function pcardHtml(p){
+  var imgs=p.imgs||[];
+  var pic=imgs.length?'<div class="pimg"><img src="'+imgs[0]+'" alt="'+esc(p.name)+'"></div>'
+    :'<div class="pimg empty"><svg><use href="#bottle"/></svg></div>';
+  var price='<div class="pprice">'+(p.prevPrice?'<span class="old">'+money(p.prevPrice)+'</span>':'')+money(p.price)+'</div>';
+  return '<div class="pcard" data-detail="'+p.id+'">'+pic+
+    '<div class="pname">'+esc(p.name||"Sin nombre")+'</div>'+price+
+    (p.desc?'<div class="pdesc">'+esc(p.desc)+'</div>':'')+'</div>';
+}
+
+/* ================= MANAGE (owner) ================= */
+function renderManage(){
+  var cats=allCats();
+  var html='<div id="manage"><div class="ownerbar"><b>Modo edición</b>'+
+    '<button class="ob-btn" data-add="">+ Producto</button>'+
+    '<button class="ob-btn" data-action="cats">Categorías</button>'+
+    '<button class="ob-btn" data-action="cover">Portada</button>'+
+    '<button class="ob-ghost" data-action="logout">Ver revista / Salir</button></div><div class="mwrap">'+
+    '<div class="m-intro">Panel de Prisi</div><div class="m-h1">Cargá y editá tus productos</div>';
+  cats.forEach(function(c,i){
+    var items=allInCat(c.id);
+    html+='<section class="msec"><div class="msec-h"><span class="n">'+pad(i+1)+'</span><h3>'+esc(c.name)+'</h3>'+
+      '<span class="c">'+items.length+" prod."+'</span></div>';
+    if(items.length){
+      html+='<div class="mgrid">';
+      items.forEach(function(p){html+=mcardHtml(p);});
+      html+='</div>';
+    }else{html+='<p style="color:var(--muted);font-size:14px">Todavía no cargaste productos acá.</p>';}
+    html+='<button class="add-prod-btn" data-add="'+c.id+'">+ Agregar a '+esc(c.name)+'</button></section>';
+  });
+  html+='</div></div>';
+  document.getElementById("app").innerHTML=html;
+}
+function mcardHtml(p){
+  var imgs=p.imgs||[];var off=p.available===false;
+  var pic=imgs.length?'<div class="mimg"><img src="'+imgs[0]+'"></div>':'<div class="mimg empty"><svg><use href="#bottle"/></svg></div>';
+  return '<div class="mcard"><div style="position:relative">'+pic+
+    (p.genero?'<span class="gtag">'+esc(p.genero)+'</span>':'')+
+    (off?'<span class="soldout">Sin stock</span>':'')+'</div>'+
+    '<div class="mbody"><div class="mnm">'+esc(p.name||"Sin nombre")+'</div>'+
+    '<div class="mpr">'+(p.prevPrice?'<span class="old">'+money(p.prevPrice)+'</span>':'')+money(p.price)+'</div>'+
+    '<div class="own-row">'+
+      '<button class="mini" data-price="'+p.id+'">Precio</button>'+
+      '<button class="mini" data-edit="'+p.id+'">Editar</button>'+
+      '<button class="mini" data-avail="'+p.id+'">'+(off?"Disponible":"Sin stock")+'</button>'+
+      '<button class="mini warn" data-del="'+p.id+'">Borrar</button>'+
+    '</div></div></div>';
+}
+
+/* ================= MODALS ================= */
+function openModal(inner){document.getElementById("modal").innerHTML='<button class="close" data-action="close">×</button>'+inner;
+  document.getElementById("overlay").classList.add("show");document.getElementById("modal").scrollTop=0;}
+function closeModal(){document.getElementById("overlay").classList.remove("show");}
+
+function openDetail(id){
+  var p=data.products[id];if(!p)return;p.id=id;var imgs=p.imgs||[];_detailImgs=imgs;
+  var main=imgs.length?'<img id="d-main" src="'+imgs[0]+'" alt="'+esc(p.name)+'">'
+    :'<div class="pimg empty" style="border:none;background:transparent"><svg style="width:40%"><use href="#bottle"/></svg></div>';
+  var thumbs=imgs.length>1?'<div class="thumbs">'+imgs.map(function(s,i){return '<img src="'+s+'" class="'+(i===0?"on":"")+'" data-thumb="'+i+'">';}).join("")+'</div>':"";
+  var catName=(allCats().filter(function(c){return c.id===p.category;})[0]||{}).name||"";
+  openModal('<div class="detail-img">'+main+'</div>'+thumbs+
+    '<h2>'+esc(p.name||"Sin nombre")+'</h2>'+
+    '<div class="detail-pr">'+(p.prevPrice?'<span class="old">'+money(p.prevPrice)+'</span>':'')+money(p.price)+'</div>'+
+    (p.desc?'<p class="detail-desc">'+esc(p.desc)+'</p>':'')+
+    ((p.genero||catName)?'<span class="detail-cat">'+(p.genero?esc(p.genero)+' · ':'')+esc(catName)+'</span>':''));
+}
+
+function openPriceEdit(id){
+  var p=data.products[id];if(!p)return;p.id=id;
+  var btn=document.querySelector('[data-price="'+id+'"]');if(!btn)return;
+  var holder=btn.closest(".own-row");if(holder.querySelector(".price-edit"))return;
+  var box=document.createElement("div");box.className="price-edit";
+  box.innerHTML='<input type="text" inputmode="numeric" value="'+(p.price!=null?p.price:"")+'" placeholder="Precio">'+
+    '<button class="mini" data-savep="'+id+'">✓</button><button class="mini" data-cancelp="1">×</button>';
+  holder.appendChild(box);box.querySelector("input").focus();
+}
+
+function openProductForm(prod,presetCat){
+  var editing=!!prod;
+  ui.formImgs=prod&&prod.imgs?prod.imgs.slice():[];
+  ui.formState={available:prod?prod.available!==false:true,repuesto:!!(prod&&prod.repuesto),category:prod?prod.category:(presetCat||"perfumes")};
+  var opts=allCats().map(function(c){return '<option value="'+c.id+'"'+(c.id===ui.formState.category?" selected":"")+'>'+esc(c.name)+'</option>';}).join("");
+  var curGen=prod?(prod.genero||""):"";
+  var genOpts=["","Femenino","Masculino","Unisex"].map(function(g){return '<option value="'+g+'"'+(g===curGen?" selected":"")+'>'+(g===""?"— No aplica":g)+'</option>';}).join("");
+  openModal('<h2>'+(editing?"Editar producto":"Nuevo producto")+'</h2>'+
+    '<label class="fl">Fotos</label><div class="imgs-strip" id="imgs-strip"></div>'+
+    '<input type="file" id="img-input" accept="image/*" multiple style="display:none">'+
+    '<label class="fl">Nombre</label><input type="text" id="f-name" value="'+esc(prod?prod.name:"")+'" placeholder="Ej: Essencial Femenino">'+
+    '<div class="row2"><div><label class="fl">Precio</label><input type="text" id="f-price" inputmode="numeric" value="'+(prod&&prod.price!=null?prod.price:"")+'" placeholder="18500"></div>'+
+    '<div><label class="fl">Precio anterior</label><input type="text" id="f-prev" inputmode="numeric" value="'+(prod&&prod.prevPrice!=null?prod.prevPrice:"")+'" placeholder="—"></div></div>'+
+    '<label class="fl">Categoría</label><select id="f-cat">'+opts+'</select>'+
+    '<label class="fl">Género (para perfumes)</label><select id="f-gen">'+genOpts+'</select>'+
+    '<label class="fl">Descripción</label><textarea id="f-desc" placeholder="Aroma, notas, contenido…">'+esc(prod?prod.desc||"":"")+'</textarea>'+
+    '<div class="switch"><div class="lab">Disponible<small>Si lo apagás, no se muestra en la revista</small></div><div class="sw '+(ui.formState.available?"on":"")+'" data-toggle="available"></div></div>'+
+    '<button class="btn btn-primary" data-save="'+(editing?prod.id:"")+'">'+(editing?"Guardar cambios":"Agregar al catálogo")+'</button>'+
+    (editing?'<button class="btn btn-ghost" data-del="'+prod.id+'">Borrar producto</button>':'')+
+    '<button class="btn btn-ghost" data-action="close">Cancelar</button>');
+  renderFormImgs();
+  document.getElementById("img-input").addEventListener("change",handleImgPick);
+}
+function renderFormImgs(){var s=document.getElementById("imgs-strip");if(!s)return;
+  var html=ui.formImgs.map(function(src,i){return '<div class="it"><img src="'+src+'"><div class="x" data-rmimg="'+i+'">×</div></div>';}).join("");
+  if(ui.formImgs.length<5)html+='<div class="add" data-pickimg="1">+</div>';s.innerHTML=html;}
+function handleImgPick(e){var files=Array.prototype.slice.call(e.target.files||[]);var room=5-ui.formImgs.length;
+  files.slice(0,room).forEach(function(f){compressImg(f,function(d){ui.formImgs.push(d);renderFormImgs();});});e.target.value="";}
+function compressImg(file,cb){var r=new FileReader();r.onload=function(ev){var img=new Image();img.onload=function(){
+  var max=1100,w=img.width,h=img.height;if(w>h&&w>max){h=Math.round(h*max/w);w=max;}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max;}
+  var cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(img,0,0,w,h);cb(cv.toDataURL("image/jpeg",0.72));};
+  img.src=ev.target.result;};r.readAsDataURL(file);}
+
+function openCats(){
+  var cats=allCats();
+  var rows=cats.map(function(c,i){var builtin=BUILTIN_CATS.some(function(b){return b.id===c.id;});var n=allInCat(c.id).length;
+    return '<div class="cat-item"><button data-cup="'+i+'">↑</button><button data-cdn="'+i+'">↓</button>'+
+      '<div class="cn">'+esc(c.name)+'</div><div class="cc">'+n+' prod.'+(builtin?" · fija":"")+'</div>'+
+      (builtin?'':'<button data-cdel="'+c.id+'">🗑</button>')+'</div>';}).join("");
+  openModal('<h2>Categorías</h2><p style="font-size:13px;color:var(--muted);margin-top:6px">Ordenalas con ↑ ↓. Las vacías no se muestran a los clientes. Los perfumes se separan solos por género.</p>'+
+    '<div style="margin-top:14px">'+rows+'</div>'+
+    '<label class="fl">Nueva categoría</label><input type="text" id="newcat" placeholder="Ej: Maquillaje">'+
+    '<button class="btn btn-primary" data-action="addcat">Crear categoría</button><button class="btn btn-ghost" data-action="close">Listo</button>');
+}
+function openCover(){
+  var m=data.meta||{};
+  openModal('<h2>Portada y contacto</h2>'+
+    '<label class="fl">Título grande</label><input type="text" id="c-title" value="'+esc(m.title||"Prisi Natura")+'">'+
+    '<label class="fl">Línea superior</label><input type="text" id="c-kick" value="'+esc(m.kicker||"Catálogo de promociones")+'">'+
+    '<label class="fl">Frase de tapa</label><textarea id="c-tag">'+esc(m.tagline||"")+'</textarea>'+
+    '<label class="fl">Contacto (página final)</label><textarea id="c-contact">'+esc(m.contact||"")+'</textarea>'+
+    '<button class="btn btn-primary" data-action="savecover">Guardar</button><button class="btn btn-ghost" data-action="close">Cancelar</button>');
+}
+function openLogin(){
+  openModal('<h2>Modo edición</h2><p style="font-size:14px;color:var(--muted);margin-top:6px">Ingresá la clave para cargar productos y editar precios.</p>'+
+    '<label class="fl">Clave</label><input type="text" id="code" inputmode="numeric" placeholder="••••">'+
+    '<button class="btn btn-primary" data-action="docode">Entrar</button><button class="btn btn-ghost" data-action="close">Cancelar</button>');
+}
+
+/* ================= events ================= */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-goto],[data-nav],[data-detail],[data-action],[data-add],[data-edit],[data-del],[data-price],[data-avail],[data-savep],[data-cancelp],[data-toggle],[data-pickimg],[data-rmimg],[data-thumb],[data-save],[data-cup],[data-cdn],[data-cdel]");
+  if(!t)return;var d=t.dataset;
+
+  if(d.goto!=null){goTo(Number(d.goto));return;}
+  if(d.nav!=null){goTo(cur+Number(d.nav));return;}
+  if(d.detail!=null){openDetail(d.detail);return;}
+
+  if(d.action==="login"){openLogin();return;}
+  if(d.action==="pdf"){window.print();return;}
+  if(d.action==="docode"){var v=(document.getElementById("code")||{}).value||"";
+    if(v.trim()===OWNER_CODE){owner=true;closeModal();route();}
+    else{var i=document.getElementById("code");if(i){i.style.borderColor="#9A3A24";i.value="";i.placeholder="Clave incorrecta";}}return;}
+  if(d.action==="logout"){owner=false;cur=0;route();return;}
+  if(d.action==="close"){closeModal();return;}
+  if(d.action==="cats"){openCats();return;}
+  if(d.action==="cover"){openCover();return;}
+
+  if(d.add!=null){openProductForm(null,d.add||null);return;}
+  if(d.edit!=null){var p=data.products[d.edit];if(p){p.id=d.edit;openProductForm(p);}return;}
+  if(d.price!=null){openPriceEdit(d.price);return;}
+  if(d.savep!=null){var inp=t.closest(".price-edit").querySelector("input");var pr=data.products[d.savep];
+    if(pr){pr.id=d.savep;pr.price=parsePrice(inp.value);saveProduct(pr);}return;}
+  if(d.cancelp!=null){var pe=t.closest(".price-edit");if(pe)pe.remove();return;}
+  if(d.avail!=null){var pa=data.products[d.avail];if(pa){pa.id=d.avail;pa.available=(pa.available===false);saveProduct(pa);}return;}
+  if(d.del!=null){if(confirm("¿Borrar este producto? No se puede deshacer.")){removeProduct(d.del);closeModal();}return;}
+
+  if(d.toggle!=null){ui.formState[d.toggle]=!ui.formState[d.toggle];t.classList.toggle("on");return;}
+  if(d.pickimg!=null){document.getElementById("img-input").click();return;}
+  if(d.rmimg!=null){ui.formImgs.splice(Number(d.rmimg),1);renderFormImgs();return;}
+  if(d.thumb!=null){var idx=Number(d.thumb);var main=document.getElementById("d-main");if(main)main.src=_detailImgs[idx];
+    document.querySelectorAll(".thumbs img").forEach(function(im,i){im.classList.toggle("on",i===idx);});return;}
+  if(d.save!=null){saveForm(d.save);return;}
+
+  if(d.cup!=null){moveCat(Number(d.cup),-1);return;}
+  if(d.cdn!=null){moveCat(Number(d.cdn),1);return;}
+  if(d.cdel!=null){data.categories=allCats().filter(function(c){return c.id!==d.cdel;});saveCats();openCats();return;}
+  if(d.action==="addcat"){var nm=((document.getElementById("newcat")||{}).value||"").trim();if(!nm)return;
+    var id=nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||("cat"+Date.now());
+    var cs=allCats();cs.push({id:id,name:nm});data.categories=cs;saveCats();openCats();return;}
+  if(d.action==="savecover"){data.meta=data.meta||{};
+    data.meta.title=(document.getElementById("c-title")||{}).value||"Prisi Natura";
+    data.meta.kicker=(document.getElementById("c-kick")||{}).value||"Catálogo de promociones";
+    data.meta.tagline=(document.getElementById("c-tag")||{}).value||"";
+    data.meta.contact=(document.getElementById("c-contact")||{}).value||"";
+    saveMeta();closeModal();return;}
+});
+
+document.addEventListener("keydown",function(e){
+  if(owner)return;if(document.getElementById("overlay").classList.contains("show"))return;
+  if(e.key==="ArrowRight")goTo(cur+1);else if(e.key==="ArrowLeft")goTo(cur-1);
+});
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeModal();});
+
+var _rz=null;
+window.addEventListener("resize",function(){if(owner)return;clearTimeout(_rz);_rz=setTimeout(function(){mountMagazine();},220);});
+
+function saveForm(existingId){
+  var name=((document.getElementById("f-name")||{}).value||"").trim();
+  if(!name){var fn=document.getElementById("f-name");if(fn){fn.style.borderColor="#9A3A24";fn.focus();}return;}
+  var id=existingId||uid();var ex=data.products[id]||{};
+  var p={id:id,name:name,price:parsePrice((document.getElementById("f-price")||{}).value),
+    prevPrice:parsePrice((document.getElementById("f-prev")||{}).value)||null,
+    category:(document.getElementById("f-cat")||{}).value,
+    genero:(((document.getElementById("f-gen")||{}).value)||"")||null,
+    desc:((document.getElementById("f-desc")||{}).value||"").trim(),
+    imgs:ui.formImgs.slice(),available:ui.formState.available,repuesto:ui.formState.repuesto,
+    order:ex.order!=null?ex.order:prodList().length,createdAt:ex.createdAt||Date.now()};
+  saveProduct(p);closeModal();
+}
+
+initFirebase();
+</script>
+</body>
+</html>
